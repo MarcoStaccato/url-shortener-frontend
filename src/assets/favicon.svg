@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- body -->
+  <ellipse cx="15" cy="20" rx="8.5" ry="7" fill="#f9fafb"/>
+  <!-- wing shadow -->
+  <ellipse cx="12" cy="21" rx="5.5" ry="4" fill="#e5e7eb" transform="rotate(-8 12 21)"/>
+  <!-- head -->
+  <circle cx="22" cy="11.5" r="5" fill="#f9fafb"/>
+  <!-- iridescent throat -->
+  <ellipse cx="21" cy="14" rx="2.2" ry="1.4" fill="#a5b4fc" opacity="0.8" transform="rotate(-15 21 14)"/>
+  <!-- neck connector -->
+  <path d="M17 17 Q19 14.5 22 16.5" fill="#f9fafb" stroke="#f9fafb" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- tail -->
+  <path d="M7 22 C4 25 4.5 29 8 27 C6 30 10.5 28.5 12 26" fill="#e5e7eb"/>
+  <!-- beak -->
+  <path d="M26.2 11 L29.5 10.2 L26.2 12.4 Z" fill="#fbbf24"/>
+  <!-- beak gap -->
+  <line x1="26.2" y1="11.5" x2="29.2" y2="10.8" stroke="#92400e" stroke-width="0.4"/>
+  <!-- eye ring -->
+  <circle cx="23.5" cy="10" r="1.8" fill="#f97316" opacity="0.9"/>
+  <!-- eye -->
+  <circle cx="23.5" cy="10" r="1.2" fill="#111827"/>
+  <!-- eye shine -->
+  <circle cx="23.9" cy="9.6" r="0.38" fill="white"/>
+  <!-- feet -->
+  <g stroke="#fbbf24" stroke-width="1.1" stroke-linecap="round">
+    <line x1="13" y1="27" x2="12" y2="30"/>
+    <line x1="12" y1="30" x2="10" y2="31"/>
+    <line x1="12" y1="30" x2="12" y2="32"/>
+    <line x1="12" y1="30" x2="14" y2="31"/>
+    <line x1="17" y1="27" x2="16" y2="30"/>
+    <line x1="16" y1="30" x2="14" y2="31"/>
+    <line x1="16" y1="30" x2="16" y2="32"/>
+    <line x1="16" y1="30" x2="18" y2="31"/>
+  </g>
+</svg>

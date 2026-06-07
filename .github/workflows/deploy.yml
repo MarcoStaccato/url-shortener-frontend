@@ -1,0 +1,43 @@
+name: Deploy Frontend to S3
+
+on:
+  push:
+    branches:
+      - main 
+
+permissions:
+  id-token: write 
+  contents: read  
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-node: 20
+        cache: 'npm'
+
+    - name: Install and Build Application
+      run: |
+        npm ci
+        npm run build 
+
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+        aws-region: us-east-1 
+
+    - name: Sync Artifacts to S3 Bucket
+      run: |
+        aws s3 sync ./dist s3://${{ secrets.AWS_S3_BUCKET }} --delete
+
+    - name: Invalidate CloudFront Cache
+      run: |
+        aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"
